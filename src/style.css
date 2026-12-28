@@ -1,0 +1,103 @@
+@import "@fontsource-variable/overpass";
+@import "@fontsource-variable/overpass-mono";
+:root{--sign:#0b5a43;--white:#f5f8f1;--yellow:#ffc629;--ink:#10201c;--sky:#d5e3da;--on-sky:var(--ink);--out:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--sky)}
+body{font:400 17px/1.5 "Overpass Variable",sans-serif;color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+.skip{position:fixed;top:-80px;left:16px;z-index:20;background:var(--yellow);color:var(--ink);padding:10px 16px}.skip:focus{top:12px}
+#scene{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block}
+.top{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:8px;padding:18px clamp(16px,4vw,48px);pointer-events:none;color:var(--on-sky);transition:color .4s}
+.brand{pointer-events:auto;color:inherit;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.01em;margin-right:auto;padding:8px 0}
+.km,.count{font-family:"Overpass Mono Variable",monospace;font-variant-numeric:tabular-nums;font-size:15px}
+.km,.count{background:var(--white);color:var(--ink);padding:5px 12px 3px;border-radius:4px;border-top:6px solid var(--yellow)}
+main{position:relative;z-index:2;pointer-events:none}
+.stop{height:200svh;margin-bottom:40svh}
+.stop:last-child{margin-bottom:0}
+.pin{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding:84px clamp(16px,4vw,48px) 92px}
+.card,.intro{pointer-events:auto}
+.card{width:min(440px,100%);background:var(--sign);color:var(--white);padding:30px;border-radius:18px;box-shadow:inset 0 0 0 5px var(--sign),inset 0 0 0 8px var(--white)}
+.card>*+*,.licence>div>*+*{margin-top:14px}
+.card h2{font-size:clamp(28px,3vw,40px)}
+.exit{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:700;font-size:15px;line-height:1;padding:8px 10px 5px;border-radius:4px}
+.role{font-weight:700;margin-top:6px!important}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid #ffffff40}.facts dd{white-space:nowrap;font-weight:700}
+.papers{list-style:none;padding:0}.papers li{padding:10px 0;border-top:1px solid #ffffff40;line-height:1.3}.papers span{display:block;font-size:14px;margin-top:4px;color:#d3e5da}
+.proj{border-top:1px solid #ffffff40;padding-top:14px}.proj h3{font-size:21px}.proj p{margin:6px 0 12px;line-height:1.4}
+.intro{max-width:min(600px,42vw);color:var(--ink);align-self:flex-start;margin-top:3vh}
+.intro h1{font-size:clamp(38px,4.7vw,76px);letter-spacing:-.035em;line-height:.98}
+.intro p{font-size:19px;max-width:38ch;margin:20px 0 24px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--yellow);color:var(--ink);font-weight:700;padding:13px 20px 10px;border-radius:8px;text-decoration:none;line-height:1.2;transition:transform .2s var(--out)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:none}
+.btn.ghost{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.slider{display:block}.slider span{display:block;font-weight:700}.slider output{font-family:"Overpass Mono Variable",monospace;display:inline-block;min-width:3ch;text-align:right}
+input[type=range]{width:100%;accent-color:var(--yellow);height:28px}
+.switch{display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer;min-height:32px}.switch input{width:22px;height:22px;accent-color:var(--yellow)}
+.fine{font-size:14px;color:#d3e5da}
+.licence{width:min(580px,100%);display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center}
+.licence img{width:100%;height:auto;border-radius:8px;display:block}.licence>*+*{margin-top:0}
+.route{position:fixed;z-index:5;inset:auto 0 0;padding:0 clamp(16px,4vw,48px) 6px;background:var(--ink);color:var(--white)}
+.route ol{list-style:none;display:flex;padding:0}
+.route li{flex:1}
+.route li:last-child{flex:none}
+.route a{display:block;color:inherit;text-decoration:none;font-size:14px;font-weight:600;padding:22px 0 6px;position:relative;white-space:nowrap}
+.route a::before{content:"";position:absolute;top:11px;left:0;right:0;height:3px;background:currentColor;opacity:.35}
+.route a::after{content:"";position:absolute;top:6px;left:0;width:13px;height:13px;border-radius:3px;rotate:45deg;background:var(--ink);border:2px solid currentColor}
+.route a[aria-current]::after{background:var(--yellow);border-color:var(--yellow);scale:1.35}
+.route a[aria-current]{font-weight:800}
+.pedals{position:fixed;z-index:6;right:clamp(16px,4vw,48px);bottom:76px;display:flex;gap:10px;align-items:center}.pedals[hidden]{display:none}
+.pedals button{border:0;background:var(--ink);color:var(--white);min-width:56px;height:56px;padding:3px 18px 0;border-radius:12px;font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.pedals .go{background:var(--yellow);color:var(--ink);min-width:80px}
+.keys{background:var(--ink);color:var(--white);padding:10px 14px 8px;border-radius:12px;font-size:15px}
+kbd{font:600 13px "Overpass Mono Variable",monospace;border:1px solid #ffffff80;border-radius:4px;padding:3px 6px 1px;margin:0 3px}
+@media (hover:hover) and (pointer:fine){.pedals [data-key]{display:none}}
+@media (hover:none){.keys{display:none}}
+.toast{position:fixed;z-index:6;top:76px;left:50%;translate:-50% -16px;background:var(--yellow);color:var(--ink);font-weight:800;padding:10px 18px 7px;border-radius:8px;opacity:0;transition:.3s var(--out);pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;translate:-50% 0}
+dialog{margin:auto;width:min(640px,calc(100vw - 32px));max-height:min(86svh,820px);overflow:auto;border:0;border-radius:18px;padding:32px;background:var(--white);color:var(--ink)}
+dialog::backdrop{background:#10201cb3}
+dialog h2{font-size:32px;padding-right:56px}dialog h3{font-size:19px;margin-top:20px;letter-spacing:-.01em}
+dialog>p,dialog blockquote,dialog .bga{margin:12px 0}dialog ul{padding-left:20px;margin-top:14px}dialog li{margin:8px 0}
+.x{position:absolute;top:20px;right:20px;width:44px;height:44px;border:0;border-radius:8px;background:var(--ink);color:var(--white);font-size:22px;cursor:pointer}
+mark{background:var(--yellow);color:var(--ink);padding:2px 4px 0;border-radius:3px}
+.bga{display:grid;grid-template-columns:repeat(8,1fr);background:#aab5b0;padding:12px;border-radius:8px;max-width:420px}
+.bga button{aspect-ratio:1;border:0;background:none;padding:12%;cursor:pointer;border-radius:6px}
+.bga i{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 50%,#26312e 60%,#4b5854)}
+.bga .void i{background:radial-gradient(circle at 60% 40%,#aab5b0 0 20%,#26312e 24% 62%,#4b5854)}
+.bga .small i{scale:.55}.bga .bridge i{scale:1.3 .75;border-radius:40%}
+.bga .hit{box-shadow:inset 0 0 0 3px var(--sign);background:var(--yellow)}.bga .miss{box-shadow:inset 0 0 0 3px #b3261e}
+blockquote{font-size:21px;font-weight:600;line-height:1.35;background:#dcebdd;border-radius:4px 16px 16px;padding:18px 20px 14px;min-height:92px}
+@media (max-width:760px){
+  body{font-size:16px}
+  .top{padding:12px 16px}.count{font-size:14px}
+  .pin{align-items:flex-end;padding:70px 12px 52px}
+  .card{padding:22px 22px 20px}.card>*+*{margin-top:10px}
+  .intro{max-width:none;align-self:flex-start;margin:0;padding:0 6px}.intro p{font-size:17px;margin:14px 0 18px}
+  .route a{font-size:0;padding:22px 0}.route a::before{top:20px}.route a::after{top:15px}.route{padding-bottom:0}
+  .route li:last-child{width:14px}
+  .pedals{inset:auto 12px 56px}.pedals .go{flex:1}
+  body.driving .card:not(.licence)>:not(.exit,h2,.role,.row,.btn,.proj){display:none}
+  body.driving .proj p{display:none}body.driving .proj{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  body.driving .pin{padding-bottom:128px}
+  .licence{grid-template-columns:84px 1fr;gap:14px;align-items:start}.papers li{padding:7px 0;font-size:15px}
+  dialog{padding:24px}dialog h2{font-size:26px}
+}
+@media (max-height:720px) and (min-width:761px){.pin{padding-top:68px;padding-bottom:64px}.card{padding:22px 26px}.card>*+*{margin-top:9px}}
+@media (max-height:500px){.brand{visibility:hidden}.pin{align-items:center;padding:8px 16px 52px}.card{padding:18px 22px;font-size:15px;line-height:1.35;max-height:100%;overflow:auto}.card h2{font-size:24px}.card>*+*{margin-top:8px}.fine{display:none}.intro h1{font-size:34px}.intro p{font-size:16px;margin:10px 0 14px}}
+.flat #scene,.flat .pedals,.flat [data-drive],.flat .or,.flat .count{display:none}.flat .stop{height:auto;margin:0}.flat .pin{position:static;height:auto;min-height:60svh}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  @page{margin:16mm}
+  html,body{background:#fff;font-size:10.5pt}
+  #scene,.top,.route,.pedals,.toast,.skip,.noprint,.x,.btn,.row,main>*:not(#papers,#start,#side),.exit{display:none!important}
+  body{display:flex;flex-direction:column}main{display:contents}.stop,.pin{height:auto;display:block;padding:0;margin:0;position:static}
+  .intro h1{font-size:0}.intro h1::after{content:"Abdul Haleem bin Habeeb Mohamed";font-size:24pt}.intro{max-width:none;margin:0}
+  .intro p{font-size:0;max-width:none;margin:6pt 0}.intro p::after{content:"Backend software developer · Selangor, Malaysia · github.com/abd-haleem";font-size:10.5pt}
+  .card{background:none;color:#000;box-shadow:none;padding:0;width:auto;margin-top:14pt}.papers span{color:#333}.proj{border:0;padding:0}.proj h3{font-size:12pt}.proj p{margin:2pt 0}
+  dialog,dialog:not([open]){display:block;position:static;width:auto;max-height:none;padding:0;margin:14pt 0 0;overflow:visible;border-radius:0}
+  dialog h2,.card h2{font-size:15pt}dialog h3{font-size:11pt;margin-top:6pt}dialog>p,#skills p{margin:2pt 0}dialog li{margin:2pt 0;break-inside:avoid}
+  #start{order:0}#d-lola{order:1}#d-recruitopia{order:2}#d-popsical{order:3}#d-scav{order:4}#d-intel{order:5}#side{order:6}#d-rain{order:7}#papers{order:8}#d-studies{order:9}#d-skills{order:10}
+}

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abdul Haleem: backend developer, mechatronics engineer</title>
+<meta name="description" content="Drive through Abdul Haleem's career, from LiDAR and machine vision to backend services and AI automation.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Abdul Haleem: drive the route">
+<meta property="og:description" content="A résumé you can drive. LiDAR, machine vision, backends and AI automation.">
+<meta property="og:image" content="/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#d5e3da">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Abdul Haleem bin Habeeb Mohamed","jobTitle":"Backend Software Developer","sameAs":["https://github.com/abd-haleem"],"alumniOf":"Universiti Malaysia Pahang Al-Sultan Abdullah"}</script>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<a class="skip" href="#contact">Skip to contact</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="brand" href="#start">Abdul Haleem</a>
+  <p class="km" aria-hidden="true">KM <b id="km">2013</b></p>
+  <p class="count"><b id="got">0</b>/<span id="total">0</span> skills</p>
+</header>
+
+<main id="main">
+  <section class="stop hero" id="start" data-km="2013" data-name="Start"><div class="pin">
+    <div class="intro">
+      <h1>I taught LiDAR to spot rain. Now I build backends.</h1>
+      <p>I’m Abdul Haleem, a mechatronics engineer turned software developer in Selangor, Malaysia. This road is my résumé, and every kilometre is a year.</p>
+      <div class="row"><button class="btn" data-drive>Take the wheel</button><span class="or">or scroll, and it drives itself</span></div>
+    </div>
+  </div></section>
+
+  <section class="stop" id="studies" data-km="2014" data-name="Studies"><div class="pin"><article class="card">
+    <p class="exit">KM 2013 to 2018</p>
+    <h2>Mechatronics, Pahang</h2>
+    <p>Mechanics, electronics and code in one degree. I stayed on for a master’s in the same field.</p>
+    <dl class="facts">
+      <div><dt>B.Eng. (Hons.) Mechatronics</dt><dd>CPA 3.44</dd></div>
+      <div><dt>Matriculation, Johor</dt><dd>CPA 3.39</dd></div>
+    </dl>
+    <button class="btn" data-open="d-studies">Education in full</button>
+  </article></div></section>
+
+  <section class="stop" id="intel" data-km="2018" data-name="Intel"><div class="pin"><article class="card">
+    <p class="exit">KM 2018 to 2019</p>
+    <h2>Intel</h2>
+    <p class="role">Postgraduate intern, research and development</p>
+    <p>I led a vision system that inspects the solder balls under a chip, from the dataset through to Intel’s production line.</p>
+    <div class="row"><button class="btn" data-open="d-bga">Inspect a chip</button><button class="btn ghost" data-open="d-intel">Full job log</button></div>
+  </article></div></section>
+
+  <section class="stop" id="scav" data-km="2019" data-name="Self-driving"><div class="pin"><article class="card">
+    <p class="exit">KM 2019 to 2020</p>
+    <h2>Smart Campus Autonomous Vehicle</h2>
+    <p class="role">Research assistant, SCAV-UMP</p>
+    <p>I worked on LiDAR mapping, trajectory planning and curb detection for the university’s self-driving vehicle. The buggy you’re following is a nod to it.</p>
+    <button class="btn" data-open="d-scav">Full job log</button>
+  </article></div></section>
+
+  <section class="stop" id="rain" data-km="2020" data-name="Rain"><div class="pin"><article class="card">
+    <p class="exit">M.Sc. research, 2018 to 2026</p>
+    <h2>LiDAR in a monsoon</h2>
+    <p>Malaysian rain can reach 108 mm/h, and it fills a LiDAR scan with noise. I trained models to pick that noise out.</p>
+    <label class="slider"><span>Rain <output id="mm">108</output> mm/h</span><input id="rainAmt" type="range" min="0" max="108" value="108"></label>
+    <label class="switch"><input id="filter" type="checkbox"><span>Filter out the rain noise</span></label>
+    <p class="fine">An illustration, not thesis data.</p>
+    <button class="btn" data-open="d-rain">About the research</button>
+  </article></div></section>
+
+  <section class="stop" id="popsical" data-km="2021" data-name="Popsical"><div class="pin"><article class="card">
+    <p class="exit">KM 2021 to 2022</p>
+    <h2>Popsical Karaoke</h2>
+    <p class="role">Junior software engineer</p>
+    <p>My move into web backends: APIs, background jobs in Elixir and Rails, and search on Elasticsearch and Algolia.</p>
+    <button class="btn" data-open="d-popsical">Full job log</button>
+  </article></div></section>
+
+  <section class="stop" id="recruitopia" data-km="2022" data-name="Recruitopia"><div class="pin"><article class="card">
+    <p class="exit">KM 2022 to 2023</p>
+    <h2>Recruitopia</h2>
+    <p class="role">Junior software engineer</p>
+    <p>Rails services for a hiring platform, with Stripe subscriptions, contracts signed through SignNow, and referral tracking.</p>
+    <button class="btn" data-open="d-recruitopia">Full job log</button>
+  </article></div></section>
+
+  <section class="stop" id="lola" data-km="2023" data-name="Lola"><div class="pin"><article class="card">
+    <p class="exit">KM 2023 to now</p>
+    <h2>Lola Digital</h2>
+    <p class="role">Backend software developer</p>
+    <p>I build backend services for early childhood education, including a WhatsApp agent that answers parents and knows when to call a teacher.</p>
+    <div class="row"><button class="btn" data-open="d-triage">Be the agent</button><button class="btn ghost" data-open="d-lola">Full job log</button></div>
+  </article></div></section>
+
+  <section class="stop" id="side" data-km="2026" data-name="Side projects"><div class="pin"><article class="card">
+    <p class="exit">Side roads</p>
+    <h2>Side projects</h2>
+    <div class="proj">
+      <h3>Legends and Princesses</h3>
+      <p>A 3D team battle game set in Malay legend. Break the castle, rescue your puteri and carry her home, with friends or against bots.</p>
+      <a class="btn" href="https://legends-and-princesses.pages.dev/">Play the game</a>
+    </div>
+    <div class="proj">
+      <h3>Teman Malaysia</h3>
+      <p>A booking service for care companions who join older people at clinic visits, at dialysis or at home. I developed the backend.</p>
+      <a class="btn ghost" href="https://www.temanmalaysia.com">Visit the site</a>
+    </div>
+  </article></div></section>
+
+  <section class="stop" id="papers" data-km="2026" data-name="Papers"><div class="pin"><article class="card">
+    <p class="exit">Publications</p>
+    <h2>Three papers</h2>
+    <ul class="papers">
+      <li><b>Rain Classification for Autonomous Vehicle Navigation Using Machine Learning</b><span>Recent Trends in Mechatronics Towards Industry 4.0, 2022, pp. 895–903</span></li>
+      <li><b>Rain Classification for Autonomous Vehicle Navigation: A Support Vector Machine Approach</b><span>MEKATRONIKA 2(2), 2020, pp. 74–80</span></li>
+      <li><b>Torque Control Analysis of Platform-Based End Effector Ankle Foot Orthosis for Rehabilitation</b><span>MEKATRONIKA 1(1), 2019, pp. 35–38</span></li>
+    </ul>
+    <button class="btn" data-open="d-skills">See all my skills</button>
+  </article></div></section>
+
+  <section class="stop" id="contact" data-km="2026" data-name="Contact"><div class="pin"><article class="card licence">
+    <img src="/haleem.jpg" alt="Portrait of Abdul Haleem in a dark suit and tie" width="189" height="244">
+    <div>
+      <h2>Need a backend or AI automation? Pull over.</h2>
+      <p>I build APIs and cloud backends, and I set up AI automation: chat agents, n8n workflows, and a human in the loop where it matters.</p>
+      <p id="result" hidden></p>
+      <div class="row"><a class="btn" href="https://github.com/abd-haleem" rel="me">Find me on GitHub</a><button class="btn ghost" id="print">Print résumé</button></div>
+    </div>
+  </article></div></section>
+</main>
+
+<nav class="route" aria-label="Career stops"><ol id="stops"></ol></nav>
+
+<div class="pedals" id="pedals" hidden>
+  <p class="keys"><kbd>W</kbd> go <kbd>S</kbd> reverse <kbd>A</kbd><kbd>D</kbd> steer <kbd>H</kbd> horn</p>
+  <button data-key="left" aria-label="Steer left">◀</button><button data-key="right" aria-label="Steer right">▶</button>
+  <button class="go" data-key="up">Go</button>
+  <button class="auto" id="autopilot">Autopilot</button>
+</div>
+<p class="toast" id="toast" role="status"></p>
+
+<dialog id="d-studies"><h2>Education</h2>
+  <h3>M.Sc. in Mechatronic System and Design</h3><p>Universiti Malaysia Pahang Al-Sultan Abdullah, 2018 to 2026</p>
+  <h3>B.Eng. (Hons.) in Mechatronics Engineering</h3><p>Universiti Malaysia Pahang Al-Sultan Abdullah, 2014 to 2018. CPA 3.44</p>
+  <h3>Matriculation Certification</h3><p>Johor Matriculation College, 2013 to 2014. CPA 3.39</p>
+</dialog>
+<dialog id="d-intel"><h2>Intel Product (M) Sdn. Bhd.</h2><p>Postgraduate intern, research and development, 2018 to 2019</p><ul>
+  <li>Led a vision-based inspection system for BGA soldering end to end: dataset, model training, application and production deployment.</li>
+  <li>Trained deep learning models in Caffe and optimised them with OpenVINO for real-time inference.</li>
+  <li>Wrote the C++ and Python components for image acquisition, preprocessing, inference and results.</li>
+  <li>Worked with Vitrox to integrate and test the system on their industrial machine platform.</li>
+  <li>Deployed it to Intel’s production line, improving automated inspection and sorting.</li></ul></dialog>
+<dialog id="d-scav"><h2>Smart Campus Autonomous Vehicle</h2><p>Research assistant, SCAV-UMP, 2019 to 2020</p><ul>
+  <li>Assisted in developing LiDAR mapping for autonomous navigation.</li>
+  <li>Built the mapping environment with BLAM (Berkeley Localization and Mapping).</li>
+  <li>Contributed to trajectory planning algorithms.</li>
+  <li>Developed curb detection with OpenCV for obstacle avoidance.</li>
+  <li>Integrated custom vehicle controllers into ROS using Python and C++.</li></ul></dialog>
+<dialog id="d-rain"><h2>Predictive rain noise model of 3D LiDAR</h2><p>Master’s research, using machine learning</p><ul>
+  <li>Built a supervised model in Python and scikit-learn to quantify rain interference on 3D LiDAR.</li>
+  <li>Focused on Malaysia’s extreme weather, where rain can reach 108 mm/h.</li>
+  <li>Processed LiDAR data to detect and classify the noise that rain creates.</li>
+  <li>Tuned hyperparameters to improve classification accuracy in bad weather.</li></ul></dialog>
+<dialog id="d-popsical"><h2>Popsical Karaoke Sdn. Bhd.</h2><p>Junior software engineer, 2021 to 2022</p><ul>
+  <li>Developed and maintained RESTful APIs for the frontend.</li>
+  <li>Fixed bugs and refactored code for performance, readability and scale.</li>
+  <li>Wrote ExUnit tests and Postman collections.</li>
+  <li>Built and maintained admin panel features for internal teams.</li>
+  <li>Managed the search stack on Elasticsearch and Algolia.</li>
+  <li>Developed background jobs with GenServer (Phoenix) and Sidekiq (Rails).</li>
+  <li>Maintained the company website in React.</li></ul>
+  <p>Also used: PostgreSQL, Redis, Docker, AWS (S3, EC2), Firebase.</p></dialog>
+<dialog id="d-recruitopia"><h2>Recruitopia Sdn. Bhd.</h2><p>Junior software engineer, 2022 to 2023</p><ul>
+  <li>Maintained and extended Ruby on Rails backend services.</li>
+  <li>Optimised PostgreSQL queries and structures.</li>
+  <li>Integrated Stripe for payments and recurring subscriptions.</li>
+  <li>Integrated SignNow for digital contracts.</li>
+  <li>Built referral tracking on shareable short links.</li>
+  <li>Deployed, scaled and managed applications on Heroku.</li>
+  <li>Maintained RSpec suites and introduced Postman to the team.</li>
+  <li>Versioned releases with Git tags on GitHub.</li>
+  <li>Collaborated on API design for job application features.</li></ul></dialog>
+<dialog id="d-lola"><h2>Lola Digital Sdn. Bhd.</h2><p>Backend software developer, 2023 to now</p><ul>
+  <li>Build and maintain Node.js services in TypeScript and Express, with MongoDB as the main database.</li>
+  <li>Design REST APIs and test them with Swagger and Postman.</li>
+  <li>Deploy on Elastic Beanstalk with load balancing, autoscaling and CI/CD.</li>
+  <li>Manage AWS infrastructure: S3, EC2, SES and CloudWatch, plus Lambda to track email delivery, opens and clicks.</li>
+  <li>Built an OpenAI chatbot that plans personalised lessons for early childhood education.</li>
+  <li>Built an agentic WhatsApp system with n8n and WAHA that handles parent and teacher messages.</li>
+  <li>Designed its intent detection, and the hand-off to a teacher for complex questions and tour bookings.</li>
+  <li>Integrated SenangPay for payments and LHDN for tax checks and statutory compliance.</li>
+  <li>Exploring prompt design and fine-tuning to make the chatbot more relevant.</li></ul></dialog>
+<dialog id="d-skills"><h2>Skills</h2><p class="noprint">The yellow ones are those you picked up on the road.</p><div id="skills">
+  <h3>Languages</h3><p>TypeScript, JavaScript, Ruby, Python, C, C++</p>
+  <h3>Backend</h3><p>Node.js, Express, Ruby on Rails, Elixir, Phoenix, REST APIs, Swagger, Postman, Sidekiq, GenServer</p>
+  <h3>AI and automation</h3><p>n8n, OpenAI, scikit-learn, Deep learning, OpenCV, OpenVINO</p>
+  <h3>Data and search</h3><p>PostgreSQL, MongoDB, Redis, Elasticsearch, Algolia</p>
+  <h3>Cloud</h3><p>AWS, Docker, Git, Linux, Digital Ocean, Heroku, Firebase</p>
+  <h3>Robotics and engineering</h3><p>ROS, LiDAR mapping, Trajectory planning, MATLAB, LabVIEW, CATIA, AutoCAD</p>
+  <h3>Integrations</h3><p>Stripe, SenangPay, SignNow, LHDN</p></div></dialog>
+<dialog id="d-bga" class="noprint"><h2>Find the 5 bad solder joints</h2><p>Picture an X-ray of a chip’s underside. Good joints are round and even. Tap the ones that aren’t.</p><div class="bga" id="bga"></div><p id="bgaMsg" role="status"></p><button class="btn" id="bgaNew">New chip</button></dialog>
+<dialog id="d-triage" class="noprint"><h2>Answer it, or call a teacher?</h2><p>These messages are made up. The problem is real: an agent has to know what it shouldn’t handle alone.</p><blockquote id="msg"></blockquote><div class="row"><button class="btn" data-pick="ai">Agent answers</button><button class="btn ghost" data-pick="human">Call a teacher</button></div><p id="triMsg" role="status"></p></dialog>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

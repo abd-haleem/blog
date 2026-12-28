@@ -13,9 +13,10 @@ export function buildCar() {
     rim: S({ color: '#aeb6c0', metalness: 0.95, roughness: 0.24 }), tire: S({ color: '#101215', roughness: 0.88 }), disc: S({ color: '#878e96', metalness: 0.9, roughness: 0.4 }), pad: S({ color: '#ffc629', roughness: 0.4 }), metal: S({ color: '#c8ced6', metalness: 1, roughness: 0.25 }),
     head: S({ color: '#ffffff', emissive: '#fff1d2', emissiveIntensity: 5 }), tail: S({ color: '#ff2a12', emissive: '#ff1c08', emissiveIntensity: 3 }), signal: S({ color: '#ff9a2a', emissive: '#ff7a10', emissiveIntensity: 1 }),
   }
-  const wheels = [-1, 1].flatMap(x => [-1, 1].map(z => { const pivot = new THREE.Group(), w = new THREE.Group(); pivot.position.set(x * 0.98, 0.38, z < 0 ? -1.49 : 1.31); pivot.add(w); car.add(pivot); return { pivot, w, front: z < 0 } }))
+  const wheels = [-1, 1].flatMap(x => [-1, 1].map(z => { const pivot = new THREE.Group(), w = new THREE.Group(); pivot.position.set(x * 0.98, 0.384, z < 0 ? -1.485 : 1.314); pivot.add(w); car.add(pivot); return { pivot, w, front: z < 0 } }))
   const ready = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('/models/car.glb').then(({ scene }) => {
     scene.rotation.y = Math.PI; body.add(scene); car.updateMatrixWorld(true); const v = new THREE.Vector3()
+    for (const { w } of wheels) w.rotation.x = 0
     const list = []; scene.traverse(o => o.isMesh && list.push(o))
     for (const o of list) {
       o.material = mats[o.material.name] || mats.trim; o.castShadow = ['paint', 'paint2', 'tire'].some(k => o.material === mats[k]); o.receiveShadow = true
@@ -23,6 +24,8 @@ export function buildCar() {
       if (wheel) (o.material === mats.pad ? wheel.pivot : wheel.w).attach(o); else body.attach(o)
     }
     body.remove(scene)
+    // the model comes with its front wheels turned 30 degrees: straighten them, or they wobble as they roll
+    const straight = new THREE.Matrix4().makeRotationY(Math.PI / 6); for (const { pivot, w, front } of wheels) if (front) for (const o of [...w.children, ...pivot.children.filter(o => o !== w)]) o.applyMatrix4(straight)
     for (const { w } of wheels) for (const mat of [mats.rim, mats.tire]) { // one draw per material on each wheel
       const same = w.children.filter(o => o.material === mat); if (same.length < 2) continue
       const geo = mergeGeometries(same.map(o => { o.updateMatrix(); const g = new THREE.BufferGeometry(); for (const k of ['position', 'normal']) { const a = o.geometry.attributes[k], f = new Float32Array(a.count * 3); for (let i = 0; i < a.count; i++) f.set([a.getX(i), a.getY(i), a.getZ(i)], i * 3); g.setAttribute(k, new THREE.BufferAttribute(f, 3)) } g.setIndex(o.geometry.index); return g.applyMatrix4(o.matrix) }))

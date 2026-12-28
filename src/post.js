@@ -7,18 +7,25 @@ import { U, SKY } from './sky.js'
 export function buildPost(renderer, small) {
   const opt = { type: THREE.HalfFloatType }, main = new THREE.WebGLRenderTarget(4, 4, { ...opt, samples: 4 }), air = new THREE.WebGLRenderTarget(4, 4, { ...opt, depthBuffer: false })
   main.depthTexture = new THREE.DepthTexture(4, 4, THREE.UnsignedIntType)
-  const P = { tC: { value: main.texture }, tD: { value: main.depthTexture }, uInv: { value: new THREE.Matrix4() }, uCam: { value: new THREE.Vector3() }, uHaze: { value: 0.001 }, uReveal: { value: 0 }, uPulse: { value: 0 }, uScan: { value: 0 } }
+  const P = { tC: { value: main.texture }, tD: { value: main.depthTexture }, uInv: { value: new THREE.Matrix4() }, uCam: { value: new THREE.Vector3() }, uHaze: { value: 0.001 }, uReveal: { value: 0 }, uPulse: { value: 0 }, uScan: { value: 0 }, uStorm: { value: 0 } }
   const vs = 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}'
   const world = 'uniform sampler2D tD;uniform mat4 uInv;vec3 at(vec2 uv,float z){vec4 p=uInv*vec4(vec3(uv,z)*2.-1.,1.);return p.xyz/p.w;}\n'
-  const haze = new FullScreenQuad(new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { ...U, ...P }, vertexShader: vs, fragmentShader: `varying vec2 vUv; uniform sampler2D tC; uniform vec3 uCam,uCar; uniform float uHaze,uReveal,uPulse,uScan,uNight; ${world}${SKY}
+  const haze = new FullScreenQuad(new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { ...U, ...P }, vertexShader: vs, fragmentShader: `varying vec2 vUv; uniform sampler2D tC; uniform vec3 uCam,uCar; uniform float uHaze,uReveal,uPulse,uScan,uNight,uStorm,uTime; ${world}${SKY}
+    float hsh(vec3 p){ p=fract(p*.1031); p+=dot(p,p.zyx+31.32); return fract((p.x+p.y)*p.z); }
     void main(){ vec3 c=texture2D(tC,vUv).rgb; float z=texture2D(tD,vUv).r; vec3 p=at(vUv,z), v=p-uCam; float d=length(v); vec3 n=v/d; bool sky=z>=.99999;
       if(!sky){ float k=1.-exp(-max(d-12.,0.)*uHaze*(.35+.65*exp(-max(p.y-6.,0.)*.02))); c=mix(c,skyBase(normalize(vec3(n.x,max(n.y,.015),n.z)))*.96,k); }
       vec3 r=p-uCar-vec3(0.,1.5,0.); float e=sky?9999.:length(r), un=smoothstep(uReveal*.86-3.,uReveal+3.,e)*step(uReveal,2500.);
       if((un>.001||uScan>.001)&&e>2.9){ // what the LiDAR sees: beams at fixed angles, so rings on the road and dots on everything else
-        float el=asin(clamp(r.y/e,-1.,1.)), az=atan(r.z,r.x); vec2 g=vec2(az*76.,el*58.), w=fwidth(g); w.x=min(w.x,.5); vec2 f=abs(fract(g)-.5); float dot_=(1.-smoothstep(.1,.1+w.y*1.1+.04,f.y))*(1.-smoothstep(.16,.16+w.x*1.1+.04,f.x))*smoothstep(1.3,.5,max(w.x,w.y));
-        float up=clamp((p.y-uCar.y+2.)/16.,0.,1.); vec3 tone=mix(mix(vec3(.05,.9,1.),vec3(.25,1.,.45),smoothstep(0.,.3,up)),mix(vec3(1.,.78,.1),vec3(1.,.25,.12),smoothstep(.55,1.,up)),smoothstep(.2,.6,up));
+        float el=asin(clamp(r.y/length(r),-1.,1.)), az=atan(r.z,r.x); vec2 g=vec2(az*76.,el*58.), w=fwidth(g); w.x=min(w.x,.5);
+        // heavy rain: beams scatter so the rings tear, returns drop out with distance, and drops answer from empty air
+        float R=uStorm, ts=floor(uTime*9.), col=floor(g.x), hit=1., ghost=0.; vec3 ghostTone=vec3(0.);
+        if(R>.01){ vec2 g0=g; float gust=sin(az*5.+uTime*2.3)*sin(az*13.-uTime*3.7); g.y+=R*(gust*1.5+(hsh(vec3(col,ts,3.))-.5)*1.7); g.x+=R*(hsh(vec3(floor(g.y),ts,7.))-.5)*1.3;
+          hit=step(R*(.3+.5*smoothstep(8.,60.,e)+.3*max(gust,0.)),hsh(vec3(floor(g),ts)))*exp(-e*.014*R);
+          vec2 q=g0*vec2(.62,.8), id=floor(q); float n1=hsh(vec3(id,ts+11.)), n2=hsh(vec3(id,ts+29.)); vec2 o=fract(q)-.5-(vec2(n2,hsh(vec3(id,ts+47.)))-.5)*.5; ghost=step(1.-R*.3,n1)*(1.-smoothstep(.1,.24,length(o*vec2(1.,.8))))*smoothstep(1.4,.5,max(w.x,w.y))*smoothstep(-.5,-.2,el); ghostTone=mix(vec3(.75,.9,1.),vec3(1.,.25,.7),step(.55,n2))*(.45+.75*n2); }
+        vec2 f=abs(fract(g)-.5); float dot_=(1.-smoothstep(.1,.1+w.y*1.1+.04,f.y))*(1.-smoothstep(.16,.16+w.x*1.1+.04,f.x))*smoothstep(1.3,.5,max(w.x,w.y));
+        dot_*=hit; float up=clamp((p.y-uCar.y+2.)/16.,0.,1.); vec3 tone=mix(mix(vec3(.05,.9,1.),vec3(.25,1.,.45),smoothstep(0.,.3,up)),mix(vec3(1.,.78,.1),vec3(1.,.25,.12),smoothstep(.55,1.,up)),smoothstep(.2,.6,up));
         float fade=exp(-e*.006); float edge=smoothstep(uReveal+9.,uReveal,e)*un*(1.-step(2400.,uReveal));
-        vec3 seen=vec3(.012,.02,.045)+(sky?vec3(0.):c*.018)+(sky?vec3(0.):tone*dot_*mix(.55,1.5,smoothstep(4.,45.,e))*fade); c=mix(c,seen,un); c+=(sky?0.:1.)*edge*vec3(.1,.9,1.)*.5;
+        vec3 seen=vec3(.012,.02,.045)+(sky?vec3(0.):c*.018)+(sky?vec3(0.):tone*dot_*mix(.55,1.5,smoothstep(4.,45.,e))*fade)+ghostTone*ghost; c=mix(c,seen,un); c+=(sky?0.:1.)*edge*vec3(.1,.9,1.)*.5;
         float band=smoothstep(uPulse-22.,uPulse,e)*step(e,uPulse)*(sky?0.:1.); c+=uScan*band*(1.-un)*(tone*dot_*1.5+vec3(.05,.5,.6)*pow(band,9.)*.5)*fade; }
       gl_FragColor=vec4(c,1.); }` }))
   const bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), 0.32, 0.6, 1)

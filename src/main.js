@@ -154,7 +154,7 @@ function start() {
     const f = frame(s), yaw = Math.atan2(-f.t.x, -f.t.z)
     car.position.copy(f.p).addScaledVector(f.r, lat); car.rotation.set(Math.atan(f.grade), yaw - clamp(latV * 0.045, -0.3, 0.3), 0, 'YXZ'); body.rotation.z = latV * 0.012; body.rotation.x = clamp(ds * 0.06, -0.05, 0.05)
     if (!still) body.position.y = Math.sin(time * 9) * 0.003 + Math.sin(s * 3) * 0.008
-    wheels.forEach(({ pivot, w, front }) => { w.rotation.x -= ds / 0.38; if (front) pivot.rotation.y = -latV * 0.07 })
+    wheels.forEach(({ w }) => { w.rotation.x -= ds / 0.384 })
     if (!still) { angle += dt * 4.2; puck.rotation.y = -angle }
     // pickups and cones
     for (const it of items) {
@@ -190,7 +190,7 @@ function start() {
     lamps.glow.color.setRGB(1, 0.8, 0.48).multiplyScalar(0.8 + night * 6); lamps.pool.opacity = Math.max(night, rainy * 0.5) * 0.4
     birds.forEach(b => { const { l, r, i } = b.userData, a = time * 0.16 + Math.ceil(i / 2) * 0.05; b.visible = night < 0.4 && rainy < 0.4; b.position.set(car.position.x + 34 + Math.cos(a) * 34 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 1.6, car.position.y + 13 + Math.sin(time * 0.7 + i) * 0.7, car.position.z - 60 + Math.sin(a) * 24); b.rotation.y = -a; const w = Math.sin(time * 6 + i) * 0.5; l.rotation.z = w; r.rotation.z = -w })
     { const a = time * 0.21; const px = plane.g.position; tmp.copy(car.position).addScaledVector(f.t, 62 + Math.sin(a) * 26).addScaledVector(f.r, 24 + Math.sin(a * 0.7 + 1) * 26); tmp.y = car.position.y + 15 + Math.sin(a * 1.3) * 4; if (!px.lengthSq()) px.copy(tmp); tmp2.copy(tmp).sub(px); px.lerp(tmp, 1 - Math.exp(-dt * 1.6)); const bank = clamp(Math.cos(a * 0.7 + 1) * 0.6, -0.6, 0.6); plane.g.rotation.set(clamp(tmp2.y * 0.03, -0.3, 0.3), yaw - Math.cos(a * 0.7 + 1) * 0.5, -bank, 'YXZ'); plane.prop.rotation.z = time * 34; plane.g.visible = rainy < 0.5; if (!still) plane.trail() }
-    rainNow = rainy * mm; filtNow = lerp(filtNow, filt, 1 - Math.exp(-dt * 4)); rain.u.uAmt.value = rainNow; rain.u2.uAmt.value = rainNow * rainNow; rain.u2.uFilter.value = filtNow; rain.streaks.visible = rainNow > 0.01; rain.noise.visible = rainNow > 0.01 && filtNow < 0.99
+    rainNow = rainy * mm; filtNow = lerp(filtNow, filt, 1 - Math.exp(-dt * 4)); rain.u.uAmt.value = rainNow; rain.u2.uAmt.value = rainNow * rainNow; rain.u2.uFilter.value = filtNow; post.P.uStorm.value = rainNow * (1 - filtNow); rain.streaks.visible = rainNow > 0.01; rain.noise.visible = rainNow > 0.01 && filtNow < 0.99
     brake = lerp(brake, driving && down.down ? 1 : 0, 0.2); tail.emissiveIntensity = 2.2 + brake * 9 + night * 2
     // LiDAR view and the pulses the car sends out while it is a robot car
     if (loaded || xray) reveal = xray ? Math.max(0, Math.min(reveal, 260) - dt * (30 + reveal * 2.4)) : Math.min(3000, reveal + dt * (16 + reveal * 1.5)); post.P.uReveal.value = reveal; post.P.uPulse.value = (time * 26) % 95; post.P.uScan.value = still ? 0 : clamp((stopS(5) - s) / 30) * (Math.round(g) === 0 ? 0.45 : 0.9)

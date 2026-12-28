@@ -39,6 +39,7 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px}
 .fine{font-size:14px;color:var(--soft)}
 .licence{width:min(580px,100%);display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center}
 .licence img{width:100%;height:auto;border-radius:8px;display:block}.licence>*+*{margin-top:0}
+.mail{font-weight:700;margin-top:12px;user-select:all;overflow-wrap:anywhere}
 .credit{font-size:13px;color:var(--soft);margin-top:14px}.credit a{color:inherit}
 .eyes{pointer-events:auto;font:600 15px/1 inherit;font-family:inherit;font-weight:700;min-height:44px;padding:4px 16px 0;border:0;border-radius:8px;background:var(--ink);color:var(--white);cursor:pointer}.eyes::before{content:"";display:inline-block;width:9px;height:9px;margin-right:9px;border-radius:50%;background:#5b6b86;vertical-align:1px}.eyes[aria-pressed=true]::before{background:#2ff0dc;box-shadow:0 0 0 4px #2ff0dc44}.flat .eyes{display:none}
 .route{position:fixed;z-index:5;inset:auto 0 0;padding:0 clamp(16px,4vw,48px) 6px;background:var(--ink);color:var(--white);opacity:.999}/* a fully opaque bar makes Chromium trim the canvas behind it at the wrong end */
@@ -93,7 +94,7 @@ blockquote{font-size:21px;font-weight:600;line-height:1.35;background:#e3ecfa;bo
 @media (max-height:600px){.brand{visibility:hidden}.pin{align-items:center;padding:8px 16px 52px}.card{padding:18px 22px;font-size:15px;line-height:1.35;max-height:100%;overflow:auto}.card h2{font-size:24px}.card>*+*{margin-top:8px}.fine{display:none}.intro h1{font-size:34px}.intro p{font-size:16px;margin:10px 0 14px}}
 .flat #scene,.flat .pedals,.flat [data-drive],.flat .or,.flat .count{display:none}.flat .stop{height:auto;margin:0}.flat .pin{position:static;height:auto;min-height:60svh}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media (max-width:760px){.top .km{display:none}.top .eyes{margin-left:auto;font-size:14px;padding:4px 13px 0;white-space:nowrap}.eyes span{display:none}}
+@media (max-width:760px){.mail{font-size:min(14.5px,3.65vw);letter-spacing:-.01em}.top .km{display:none}.top .eyes{margin-left:auto;font-size:14px;padding:4px 13px 0;white-space:nowrap}.eyes span{display:none}}
 @media (max-height:480px){.top .brand,.top .km,.top .count{display:none}.top .eyes{margin-left:auto}.hero .intro{max-width:min(440px,62vw)}}
 @media print{
   @page{margin:16mm}
@@ -101,7 +102,7 @@ blockquote{font-size:21px;font-weight:600;line-height:1.35;background:#e3ecfa;bo
   #scene,.top,.route,.pedals,.toast,.skip,.noprint,.credit,.x,.btn,.row,main>*:not(#papers,#start,#side),.exit{display:none!important}
   body{display:flex;flex-direction:column}main{display:contents}.stop,.pin{height:auto;display:block;padding:0;margin:0;position:static}
   .intro h1{font-size:0}.intro h1::after{content:"Abdul Haleem bin Habeeb Mohamed";font-size:24pt}.intro{width:auto;padding:0;background:none;box-shadow:none}
-  .intro p{font-size:0;max-width:none;margin:6pt 0}.intro p::after{content:"Backend software developer · Selangor, Malaysia · github.com/abd-haleem";font-size:10.5pt}
+  .intro p{font-size:0;max-width:none;margin:6pt 0}.intro p::after{content:"Backend software developer · Selangor, Malaysia · abdulhaleem95.ah@gmail.com · github.com/abd-haleem";font-size:10.5pt}
   .card{background:none;color:#000;box-shadow:none;padding:0;width:auto;margin-top:14pt}.papers span{color:#333}.proj{border:0;padding:0}.proj h3{font-size:12pt}.proj p{margin:2pt 0}
   dialog,dialog:not([open]){display:block;position:static;width:auto;max-height:none;padding:0;margin:14pt 0 0;overflow:visible;border-radius:0}
   dialog h2,.card h2{font-size:15pt}dialog h3{font-size:11pt;margin-top:6pt}dialog>p,#skills p{margin:2pt 0}dialog li{margin:2pt 0;break-inside:avoid}

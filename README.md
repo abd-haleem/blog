@@ -13,7 +13,7 @@ A résumé you can drive. A LiDAR car follows a coast road from 2013 to now; scr
 ```bash
 npm install
 npm run dev
-npm run deploy   # builds, then publishes the Cloudflare Worker in wrangler.jsonc
+npm run deploy   # builds, then publishes to https://abdulhaleem95.pages.dev
 ```
 
 ## Credits

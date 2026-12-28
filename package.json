@@ -6,7 +6,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "deploy": "vite build && wrangler deploy"
+    "deploy": "vite build && wrangler pages deploy --branch main"
   },
   "dependencies": {
     "@fontsource-variable/overpass": "^6.0.1",

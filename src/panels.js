@@ -14,7 +14,6 @@ export function initPanels(collected) {
     if (id === 'd-triage') { turn = right = 0; ask() }
     document.getElementById(id).showModal()
   }))
-  $('#print').onclick = () => print()
 
   // solder inspection
   let t0, found, wrong
